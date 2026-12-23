@@ -601,3 +601,48 @@ The following target conditions derive from the design; no current implementatio
 
 
 The toolchain.json is the approved target baseline (Node 26.14.0, pnpm 12.25.1, Nuxt 4.7.1). Existing package.json and lockfile still describe the legacy implementation (pnpm 12.16.1, older framework and TypeScript ranges); do not install it as the target or edit the lockfile by hand. Synchronise manifest and lockfile on the authorised rebuild branch using Development Tools, and retain supply-chain settings. Before G2–G4 record exact provider versions and contract compatibility evidence; validate declarations against architecture schemas; update package exports, owner migrations/register, toolchain/lockfile, resources and evidence on the authorised implementation branch. Never run checks or claim gates from this documentation PR alone.
+
+
+## Privacy protected result custody binding (target, additive)
+
+The file-placement, file-delivery and file-deletion interfaces provide this scoped projection of Files v2 put/get/remove/disposalStatus/operationStatus. Bind registered consumer 'privacy', actual installation/tenant/group, approved data region, allowance, source authority and exact release ref. Placement supplies immutable digest, media type, byte count and stable key; verify streamed bytes and metadata before committed custody. Return the actual Storage object ref/revision only after verified commitment; unknown remains unknown and repeats reconcile by same command. Delivery is protected get, no public URL, signed/public visibility or arbitrary object ref; recheck Privacy recipient authority and current release/expiry before and during streaming. The returned manifest is the exact immutable source release manifest verified against byte facts, not Storage's own migration manifest. Disposition requires current exact source instruction, qualified no-conflicting-hold decision and legal reservation/fence where applicable; map Storage Protection stages/exposure and qualified evidence separately to CopyStatus for every covered copy. Only actual confirmed copy removal is completed; restricted/deleting/pending/unknown, backups and subprocessors remain separately reported. The operation reference and dispositionStatus retain stable identity after uncertain effect. Logical removal alone never proves physical sanitisation or third-party erasure. No new custody or metadata registry; old StorageService v1 remains unchanged.
+
+The following structural types are owned by this provider's public contract and need no reverse dependency on Privacy. Bind the declared facet to Privacy's matching consumer port. No context field is a credential: re-establish and check registered caller/workload, precise purpose, scope, resource, revision and expiry at the provider boundary. Reference revision is source-owned and opaque; UTC time is canonical. A verified result establishes only the observed provider fact (including verified negative states); expired, incomplete or contradictory results cannot support positive downstream use. All proposed exports are target specifications and do not claim implementation, operational acceptance or release. Existing signatures and compatibility versions remain unchanged; no alternate production fallback.
+
+```ts
+export namespace PrivacyBinding {
+  export type Identifier = string
+  export type Instant = string
+  export type Scope = { installationId: Identifier; kind: 'installation' }
+    | { installationId: Identifier; kind: 'tenant'; tenantId: Identifier; ownerGroupId: Identifier }
+  export type SourceRef = { owner: string; type: string; id: Identifier; scope: Scope; revision?: string }
+  export type Authority = { scope: Scope; controller: SourceRef; actor: SourceRef;
+    purpose: string; assurance?: SourceRef; correlationId: Identifier; deadline: Instant;
+    kind: 'person'|'representative'|'guest'|'workload'|'public-intake'; proof?: SourceRef }
+  export type ExternalResult<T> = { status:'verified'; value:T; source:SourceRef;
+    observedAt:Instant; validUntil:Instant; revision:string } |
+    { status:'refused'|'unknown'|'unavailable'; code:string }
+  export type CopyKind = 'live'|'replica'|'index'|'cache'|'backup'|'processor'
+  export type CoverageState = 'verified'|'declared'|'missing'|'stale'
+  export type Coverage = { owner: SourceRef; activityRef: SourceRef; categories: readonly string[];
+    copyKinds: readonly CopyKind[]; state: CoverageState; observedAt: Instant;
+    sourceRevision?: string; omissions: readonly string[] }
+  export type Format = 'json'|'csv'|'human-readable'
+  export type Manifest = { sources: readonly SourceRef[]; categories: readonly string[];
+    format: Format; digest: string; version: 1; coverage: readonly Coverage[] }
+  export type TaskState = 'pending'|'dispatched'|'acknowledged'|'executing'|'completed'|'not-held'|
+    'refused'|'restricted'|'failed'|'unknown'|'cancelled'
+  export type CopyStatus = { kind: CopyKind; target: SourceRef; state: TaskState;
+    evidenceRefs: readonly SourceRef[]; nextReviewAt?: Instant }
+  export type Download = { body: AsyncIterable<Uint8Array>; contentType: string;
+    contentLength?: number; expiresAt: Instant; manifest: Manifest }
+  export interface PrivacyStoragePort {
+    place(c:Authority, x:{key:string; release:SourceRef; body:AsyncIterable<Uint8Array>; manifest:Manifest; contentType:string; byteLength:number}):Promise<ExternalResult<{artefact:SourceRef}>>
+    deliver(c:Authority, artefact:SourceRef):Promise<ExternalResult<Download>>
+    dispose(c:Authority, x:{key:string; artefact:SourceRef; instruction:SourceRef}):Promise<ExternalResult<{operation:SourceRef; copies:readonly CopyStatus[]}>>
+    dispositionStatus(c:Authority, operation:SourceRef):Promise<ExternalResult<{operation:SourceRef; copies:readonly CopyStatus[]}>>
+  }
+}
+```
+
+The composed provider exposes the matching PrivacyBinding interface via its server-only `privacy` facet (or typed binding adapter for direct-source composition). Only authorised registered owner operations are admitted. Provider-specific data and receipts remain provider-owned; mapping must preserve all negative and uncertain outcomes. Independent substitutes assert exact reference/scope/identity, refusal, stale/unknown evidence and idempotency where applicable; production activation requires accepted compatible implementation and evidence.
