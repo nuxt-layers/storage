@@ -56,34 +56,31 @@
     },
     {
       "capability": "Scheduler",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": false,
       "interfaces": [
         "schedule-registration",
         "occurrence-dispatch"
       ],
-      "purpose": "Unattended live work; published Booking facet does not specify required Storage installation-scope handler binding."
+      "purpose": "General Scheduler compatibility 1 target PR #4; unattended scoped maintenance, qualified handler receipt."
     },
     {
       "capability": "ThemeManager",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "effective-theme"
       ],
-      "purpose": "Optional workspace; required versioned composition facet is not published."
+      "purpose": "SemanticPresentationTheme compatibility 1 candidate PR #50; presentation-only default, no managed theme requirement."
     },
     {
       "capability": "UI",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "^1",
       "optional": true,
       "interfaces": [
         "component-library"
       ],
-      "purpose": "Optional workspace; published UI increment has no declared compatibility version."
+      "purpose": "Bounded component compatibility 1 candidate PR #14; optional workspace only."
     }
   ],
   "publicExports": [
@@ -127,6 +124,11 @@
       "port": "operatorResolver",
       "optional": true,
       "purpose": "Shared trusted workspace context; mandatory when workspace transport enabled."
+    },
+    {
+      "port": "MaintenanceBinding",
+      "optional": true,
+      "purpose": "Required unattended live mode; verifies current qualified Scheduler registrations without direct scheduler infrastructure."
     }
   ]
 }

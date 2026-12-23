@@ -8,7 +8,7 @@ The [public contract](CONTRACT.md) specifies the target Files v2 rebuild. Curren
 
 ## Intended integration
 
-Compose a framework-independent server instance with scoped object roles (uploads/private/public/backup), owner PostgreSQL ledger, qualified Clock, Error Normalisation and trusted source authority. Scheduler provides unattended maintenance; optional compatible Nuxt, UI and Theme Manager enable the operator workspace. The host injects a source-specific Files handle and supplies configuration; it never manages file protocols or credentials in browser code. New implementations and contract-conformant substitutes use only CONTRACT.md. Provider versions and unresolved compatibility issues are identified there. Do not install current master expecting v2.
+Compose a framework-independent server instance with scoped object roles (uploads/private/public/backup), owner PostgreSQL ledger, qualified Clock, Error Normalisation and trusted source authority. Scheduler provides unattended maintenance; optional compatible Nuxt, UI and Theme Manager enable the operator workspace. The host injects a source-specific Files handle and supplies configuration; it never manages file protocols or credentials in browser code. New implementations and contract-conformant substitutes use only CONTRACT.md. The coordinated architecture and owner-side target revisions are listed in §11; they require review/acceptance before real integration. Independent substitutes can use the documented target projections without provider implementations. Do not install current master expecting v2.
 
 - [Public contract and reconciliation](CONTRACT.md)
 - [Infrastructure requirements](infrastructure-requirements.json) and [capability declaration](capability.json)

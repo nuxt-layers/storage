@@ -4,6 +4,8 @@
 
 ## Unreleased — target contract preparation
 
+- Reconcile Files v2 provider and source interface candidates, exact scoped allowance coverage, immutable eligibility binding, durable command lookup, maintenance registration and atomic settings projection; link coordinated owner PRs. No runtime changes or acceptance claimed.
+
 - Define Files compatibility version 2 from the current approved Storage conceptual design: scoped durable custody, admission, verification, publication, restriction, recovery, contributions and optional operator workspace.
 - Record required provider and consumer reconciliation, infrastructure and target toolchain declarations; provision shared repository instructions and configuration.
 - Preserve the existing implementation and previous contract revision. No functionality is implemented, verified or released by this documentation change.
