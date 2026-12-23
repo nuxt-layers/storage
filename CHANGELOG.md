@@ -4,6 +4,9 @@
 
 ## Unreleased — target contract preparation
 
+- Synchronise the reconciliation register with accepted architecture and owner-side merge revisions. Theme Manager's optional facet remains blocked by its required quality check; no provider runtime acceptance is claimed.
+- Align direct development toolchain declarations and regenerate the pnpm lockfile without lifecycle scripts. Record the framework-managed Vite patch discrepancy; no build or test verification claimed.
+
 - Reconcile Files v2 provider and source interface candidates, exact scoped allowance coverage, immutable eligibility binding, durable command lookup, maintenance registration and atomic settings projection; link coordinated owner PRs. No runtime changes or acceptance claimed.
 
 - Define Files compatibility version 2 from the current approved Storage conceptual design: scoped durable custody, admission, verification, publication, restriction, recovery, contributions and optional operator workspace.
