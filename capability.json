@@ -3,6 +3,132 @@
   "name": "@nuxt-layers/storage",
   "version": "0.0.0",
   "classification": "platform",
-  "provides": [{ "capability": "StorageService", "contractVersion": "1" }],
-  "requires": []
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "StorageService",
+      "contractVersion": "2",
+      "interfaces": [
+        "file-placement",
+        "staged-transfer",
+        "byte-integrity",
+        "file-delivery",
+        "file-deletion",
+        "file-copy",
+        "quota-admission",
+        "operation-status",
+        "protection-and-recovery",
+        "storage-usage",
+        "storage-health",
+        "storage-configuration",
+        "storage-tasks",
+        "storage-events",
+        "storage-diagnostics",
+        "storage-reporting",
+        "storage-errors",
+        "storage-permissions",
+        "storage-http",
+        "storage-presentation",
+        "help-resources",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "Clock",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "temporal-arithmetic"
+      ],
+      "purpose": "Qualified UTC and elapsed arithmetic; Infrastructure independently supplies time assurance."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Source catalogue and safe evidence-qualified error mapping."
+    },
+    {
+      "capability": "Scheduler",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch"
+      ],
+      "purpose": "General Scheduler compatibility 1 target PR #4; unattended scoped maintenance, qualified handler receipt."
+    },
+    {
+      "capability": "ThemeManager",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "SemanticPresentationTheme compatibility 1 candidate PR #50; presentation-only default, no managed theme requirement."
+    },
+    {
+      "capability": "UI",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Bounded component compatibility 1 candidate PR #14; optional workspace only."
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./contracts",
+    "./server",
+    "./presentation"
+  ],
+  "ports": [
+    {
+      "port": "ResourceBindings",
+      "optional": false,
+      "purpose": "Four scoped object roles, owner ledger and independent protection."
+    },
+    {
+      "port": "ClockBinding",
+      "optional": false,
+      "purpose": "Qualified current time and elapsed arithmetic."
+    },
+    {
+      "port": "AuthorityBinding",
+      "optional": false,
+      "purpose": "Trusted validation of source-supplied bound facts."
+    },
+    {
+      "port": "ErrorBinding",
+      "optional": false,
+      "purpose": "Canonical error normalisation."
+    },
+    {
+      "port": "SecretResolver",
+      "optional": false,
+      "purpose": "Protected object credential resolution."
+    },
+    {
+      "port": "LedgerConnectionResolver",
+      "optional": false,
+      "purpose": "Scoped PostgreSQL credential resolution."
+    },
+    {
+      "port": "operatorResolver",
+      "optional": true,
+      "purpose": "Shared trusted workspace context; mandatory when workspace transport enabled."
+    },
+    {
+      "port": "MaintenanceBinding",
+      "optional": true,
+      "purpose": "Required unattended live mode; verifies current qualified Scheduler registrations without direct scheduler infrastructure."
+    }
+  ]
 }
