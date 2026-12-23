@@ -1,27 +1,17 @@
-# Storage Register
+# Storage register — target and existing status
 
-> **In short:** the storage this capability creates: objects in four buckets per environment, a development-only copy on disk, and nothing in browsers. Storage holds whatever bytes its consumers give it; each consumer registers what those bytes are. Implemented in code; not yet deployed to any host.
+Target contract is not implemented or verified. Existing source and prior register are historical evidence only: [previous register](https://github.com/nuxt-layers/storage/blob/6ea3571cead54101dd29448a7cc37dc22fdb9e56/STORAGE-REGISTER.md). Sources register business content and controller obligations separately.
 
-## Mechanisms
+| Mechanism | Ownership and data | Isolation, access and lifecycle |
+|---|---|---|
+| Uploads | Storage private staged bytes, multipart attempts | Exact scope; bounded grants; 24h staging expiry and incomplete multipart cleanup; no ordinary read |
+| Private | Verified immutable file bytes and technical metadata | Scope and current source authority; mediated delivery or bounded eligible signed GET; removal with verified stages |
+| Public | Verified explicitly published immutable bytes | Public GET only, no listing/write; approved origin and bounded residual cache/issued exposure |
+| Backup | Verified logical copies and manifests | Private scoped same-residency role; daily checkpoint default; latest live protection retained; default 30-day post-removal window subject to lawful deadline or hold |
+| PostgreSQL storage schema | Storage ledger: claims, intents, reservations, technical facts, restrictions, disposal/recovery evidence, outbox, usage | Separate owner runtime/migration/diagnostic credentials; transactional scope checks; retain only necessary evidence, idempotency and exclusions until all possible restore effects reconciled |
+| Independent physical protection | Infrastructure-owned snapshots and keys; potentially copies of bytes and records | Independent encrypted custody and isolated recovery; retention and actual erasure evidenced by Infrastructure, not inferred from live deletion |
+| Synthetic filesystem/memory | Synthetic development/test only | No real personal data or production preview; test lifecycle only, never fallback |
+| Optional display cache | Qualified authorised health/usage only | ≤60s, policy/scope-bound, invalidate on change, never admission or access decision |
+| Browser | No Storage cookies or persistence | Grant bearer material transient and secret; no persistent exposure introduced by Storage |
 
-| Field | Buckets (uploads, private, public, backup) | Filesystem store | In-memory fake |
-|---|---|---|---|
-| Status | Implemented | Implemented | Implemented |
-| Owner | storage | storage | storage |
-| Purpose | Keep consumers' files: uploads awaiting a claim, private and public objects, and nightly backup copies | The same, on a developer's disk | The same, in memory, for tests |
-| Data | Bytes, content type, size, SHA-256 checksum, creation time; key `{tenantId}/{groupId}/{consumer}/{objectId}`; backup removal markers | As for buckets, plus a metadata file per object | As for buckets |
-| Personal data | Storage reads no content and keys hold opaque identifiers only. Bytes may be personal data (photos, documents): the consumer's register says which | As for buckets | Test data only |
-| Technology | S3-compatible object storage (Hetzner Object Storage first) | Files under the configured root | Process memory |
-| Scope and isolation | One set of buckets per environment; tenant and group in every key; caller's tenant checked on every call | One developer machine | One test process |
-| Retention and deletion | Uploads expire after 1 day. Private and public objects until the consumer removes them; removal is immediate (versioning off). Backup copies end 30 days after removal | Until removed or the folder is deleted | Ends with the process |
-| Access and security | Host-supplied credentials limited to these buckets; TLS; server-side only, except signed addresses (at most 15 minutes, one object, one operation, after authorisation); public bucket read-only to all | Refused in production; signed local addresses with a host-supplied secret | Refused outside tests |
-| Essential | Yes: without it no consumer can keep files. When unavailable, calls fail with `provider-unavailable` and nothing is stored elsewhere | No: development only | No: tests only |
-| Consent | Storing a file a person asked to upload is part of the service they requested; the consumer and host decide notices and any consent | Not applicable | Not applicable |
-
-## Not used
-
-No cookies, browser storage, caches or third-party storage.
-
-## Unverified
-
-- Hetzner Object Storage's at-rest encryption and its support for bucket policies and lifecycle rules, to be checked before any data is stored (see the plan).
+Arbitrary file bytes and opaque actor/operation/scope references may be personal data. The source/controller owns purpose, consent if required, rights, retention, hold, sharing and lawful disposal; Storage enforces supplied scoped technical constraints and provides qualified evidence. No claim of global erasure or sanitisation from logical DELETE. No raw provider keys, credentials, names, grants, contents or paths in logs, events or metrics. No cross-owner data joins or shared refcounts. For full field and lifecycle contract see CONTRACT.md. Implementation must reconcile register with actual stores, migrations, permitted access and evidence before G2–G4.

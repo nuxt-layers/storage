@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "artefact": "storage",
+  "requirements": [
+    {
+      "id": "object-storage",
+      "kind": "object-storage",
+      "port": "ResourceBindings.roleBindings",
+      "contract": "CONTRACT.md",
+      "compatibility": "Four distinct scoped S3-compatible roles in same approved region; staging and multipart expiry, scoped credentials, immutable conditional placement, verification and required provider assurance ST-01/ST-02.",
+      "optional": false,
+      "failureBehavior": "Refuse new affected operations; fence uncertain custody, never redirect."
+    },
+    {
+      "id": "application-postgresql",
+      "kind": "application-postgresql",
+      "port": "ResourceBindings.ledgerBinding",
+      "contract": "CONTRACT.md",
+      "compatibility": "Owner schema storage, approved application PostgreSQL catalogue, exact transactional admission/outbox, separate runtime/migration/diagnostic resources.",
+      "optional": false,
+      "failureBehavior": "No new affected byte effect or admission without durable ledger; retain uncertainty."
+    },
+    {
+      "id": "independent-protection",
+      "kind": "object-protection",
+      "port": "ResourceBindings.independentProtectionEvidenceRef",
+      "contract": "CONTRACT.md",
+      "compatibility": "Independently protected object and ledger snapshots and keys, approved residency, evidence of isolated recovery and exclusions; no cross-store atomicity claim.",
+      "optional": false,
+      "failureBehavior": "Block affected live readiness or release; report qualified checkpoint and residual exposure."
+    },
+    {
+      "id": "qualified-time",
+      "kind": "qualified-time",
+      "port": "ClockBinding.qualification",
+      "contract": "CONTRACT.md",
+      "compatibility": "Current Infrastructure scoped time assurance evidence and Clock canonical UTC; no unapproved clock fallback.",
+      "optional": false,
+      "failureBehavior": "Refuse expiry-sensitive and irreversible effects; preserve accepted state."
+    }
+  ]
+}

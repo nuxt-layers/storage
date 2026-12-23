@@ -3,6 +3,130 @@
   "name": "@nuxt-layers/storage",
   "version": "0.0.0",
   "classification": "platform",
-  "provides": [{ "capability": "StorageService", "contractVersion": "1" }],
-  "requires": []
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "StorageService",
+      "contractVersion": "2",
+      "interfaces": [
+        "file-placement",
+        "staged-transfer",
+        "byte-integrity",
+        "file-delivery",
+        "file-deletion",
+        "file-copy",
+        "quota-admission",
+        "operation-status",
+        "protection-and-recovery",
+        "storage-usage",
+        "storage-health",
+        "storage-configuration",
+        "storage-tasks",
+        "storage-events",
+        "storage-diagnostics",
+        "storage-reporting",
+        "storage-errors",
+        "storage-permissions",
+        "storage-http",
+        "storage-presentation",
+        "help-resources",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "Clock",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "temporal-arithmetic"
+      ],
+      "purpose": "Qualified UTC and elapsed arithmetic; Infrastructure independently supplies time assurance."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Source catalogue and safe evidence-qualified error mapping."
+    },
+    {
+      "capability": "Scheduler",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch"
+      ],
+      "purpose": "Unattended live work; published Booking facet does not specify required Storage installation-scope handler binding."
+    },
+    {
+      "capability": "ThemeManager",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Optional workspace; required versioned composition facet is not published."
+    },
+    {
+      "capability": "UI",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Optional workspace; published UI increment has no declared compatibility version."
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./contracts",
+    "./server",
+    "./presentation"
+  ],
+  "ports": [
+    {
+      "port": "ResourceBindings",
+      "optional": false,
+      "purpose": "Four scoped object roles, owner ledger and independent protection."
+    },
+    {
+      "port": "ClockBinding",
+      "optional": false,
+      "purpose": "Qualified current time and elapsed arithmetic."
+    },
+    {
+      "port": "AuthorityBinding",
+      "optional": false,
+      "purpose": "Trusted validation of source-supplied bound facts."
+    },
+    {
+      "port": "ErrorBinding",
+      "optional": false,
+      "purpose": "Canonical error normalisation."
+    },
+    {
+      "port": "SecretResolver",
+      "optional": false,
+      "purpose": "Protected object credential resolution."
+    },
+    {
+      "port": "LedgerConnectionResolver",
+      "optional": false,
+      "purpose": "Scoped PostgreSQL credential resolution."
+    },
+    {
+      "port": "operatorResolver",
+      "optional": true,
+      "purpose": "Shared trusted workspace context; mandatory when workspace transport enabled."
+    }
+  ]
 }

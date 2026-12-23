@@ -2,6 +2,12 @@
 
 > **In short:** major changes, newest first.
 
+## Unreleased — target contract preparation
+
+- Define Files compatibility version 2 from the current approved Storage conceptual design: scoped durable custody, admission, verification, publication, restriction, recovery, contributions and optional operator workspace.
+- Record required provider and consumer reconciliation, infrastructure and target toolchain declarations; provision shared repository instructions and configuration.
+- Preserve the existing implementation and previous contract revision. No functionality is implemented, verified or released by this documentation change.
+
 ## 2026-11-05
 
 - `now()` may return an ISO 8601 UTC instant as well as a `Date`, so the clock layer's port fits.
