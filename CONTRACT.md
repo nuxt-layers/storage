@@ -667,3 +667,7 @@ export namespace PrivacyBinding {
 ```
 
 The composed provider exposes the matching PrivacyBinding interface via its server-only `privacy` facet (or typed binding adapter for direct-source composition). Only authorised registered owner operations are admitted. Provider-specific data and receipts remain provider-owned; mapping must preserve all negative and uncertain outcomes. Independent substitutes assert exact reference/scope/identity, refusal, stale/unknown evidence and idempotency where applicable; production activation requires accepted compatible implementation and evidence.
+
+## Source inspection and Content Security v1 (additive target)
+
+The source retains its existing independent StorageEligibilityFacet projection and Files eligibility. Source-controlled inspection grant opens exact immutable protected bytes using authorised storageFor(consumer).get(context,{ref}) or protected source stream, matching revision/digest/size/type and expiry, no arbitrary URL or public delivery. Source implements Content Security SourceInspectionPort.open/release against the actual source grant and separately revokes expired/cancelled grants; release result confirms only qualified disposition of that grant, not permanent custody deletion or external erasure. Storage does not import or invoke Content Security and no new storage API, dependency or provider protocol is introduced. Source rechecks independent eligibility before public claim, signed delivery or disclosure.
