@@ -671,3 +671,40 @@ The composed provider exposes the matching PrivacyBinding interface via its serv
 ## Source inspection and Content Security v1 (additive target)
 
 The source retains its existing independent StorageEligibilityFacet projection and Files eligibility. Source-controlled inspection grant opens exact immutable protected bytes using authorised storageFor(consumer).get(context,{ref}) or protected source stream, matching revision/digest/size/type and expiry, no arbitrary URL or public delivery. Source implements Content Security SourceInspectionPort.open/release against the actual source grant and separately revokes expired/cancelled grants; release result confirms only qualified disposition of that grant, not permanent custody deletion or external erasure. Storage does not import or invoke Content Security and no new storage API, dependency or provider protocol is introduced. Source rechecks independent eligibility before public claim, signed delivery or disclosure.
+
+
+## Process source cooperation facet (target compatibility 1)
+
+These are additive, server-only, compatibility-1 target projections of this owner's existing public service, not a replacement contract, new runtime dependency on Process, new HTTP route, new permission, alternative owner, or claim of implementation. The source's context and reference types are structural projections; a recipient validates them, does not trust request values or widen scope. The source event identifies the registered workload and current actor/authority independently; authenticate the invoking workload, re-establish current authority, deadline and purpose, validate the exact source, subject, scope, revision and allowed operation using owner-public bindings. Source Scope remains the actual source scope; provider-owned references use their actual context and a separately qualified association to the source; do not fabricate a tenant/group, elevate personal use to installation, or assume scope from identity, a UUID, role, membership or reference. Tenant-wide uses the exact independently verified tenant and authority anchor only; personal uses the permanent group and its actual tenant or null. An optional mode unsupported in the actual scope refuses; mandatory unavailable operations fail closed. Scope, revision, observedAt, validUntil and provenance on verified query results reflect independently qualified current facts; partial, stale, denied or unrepresentable facts do not become confirmed. Safe codes only; no sensitive data or protected existence in refusal. Command UUID is stable, exact input and source fingerprint; same identity and content reconciles original result, conflicting identity refuses, unknown is reconciled before any repeat. Provider implementation owns this projection and native mapping; host only supplies composed owner projection, never access, retry, data or business mappings.
+
+The following projection is supplied by the owner through its composed service, retaining the native target's operations and behaviour.
+
+```ts
+export type ProcessSourceScope =
+  | { installationId: string; kind: 'installation' }
+  | { installationId: string; kind: 'tenant'; tenantId: string }
+  | { installationId: string; kind: 'group'; tenantId: string; groupId: string }
+  | { installationId: string; kind: 'personal'; tenantId: string | null; groupId: string }
+export type ProcessSourceRef = { owner: string; type: string; id: string; scope: ProcessSourceScope; revision?: string }
+export type ProcessBindingCall<E> = { event: E; scope: ProcessSourceScope; purpose: string; correlationId: string; deadline: string; signal?: AbortSignal }
+export type ProcessQualification<T> =
+  | { status: 'verified'; value: T; scope: ProcessSourceScope; source: ProcessSourceRef; revision: string; observedAt: string; validUntil: string }
+  | { status: 'refused' | 'unavailable' | 'unknown'; code: string }
+export type ProcessBindingCommand = { commandId: string; expectedRevision?: string; source: ProcessSourceRef }
+export type ProcessBindingReceipt<T> =
+  | { status: 'committed'; value: T; receipt: ProcessSourceRef; revision: string }
+  | { status: 'pending' | 'unknown'; reconciliation: ProcessSourceRef; code: string }
+  | { status: 'refused'; code: string }
+export type ProcessFileFacts = { file: ProcessSourceRef; digest: string; bytes: number; mediaType: string }
+export type ProcessStagedGrant = { transfer: ProcessSourceRef; grant: { url: string; method: 'PUT'; headers: Readonly<Record<string,string>>; expiresAt: string; bytes: number; digest: string } }
+export type ProcessDeliveryGrant = { file: ProcessSourceRef; url: string; expiresAt: string; bytes: number; mediaType: string }
+export interface ProcessStorageFacet<E> {
+  beginProcessUpload(c: ProcessBindingCall<E>, i: ProcessBindingCommand & { target: ProcessSourceRef; name: string; bytes: number; digest: string; mediaType: string }): Promise<ProcessBindingReceipt<ProcessStagedGrant>>
+  claimProcessUpload(c: ProcessBindingCall<E>, i: ProcessBindingCommand & { transfer: ProcessSourceRef }): Promise<ProcessBindingReceipt<ProcessFileFacts>>
+  deliverProcessFile(c: ProcessBindingCall<E>, i: { file: ProcessFileFacts; eligibility: ProcessSourceRef }): Promise<ProcessQualification<ProcessDeliveryGrant>>
+  disposeProcessFile(c: ProcessBindingCall<E>, i: ProcessBindingCommand & { file: ProcessSourceRef; instruction: ProcessSourceRef }): Promise<ProcessBindingReceipt<{ file: ProcessSourceRef; state: 'restricted'|'completed'|'held'|'pending'|'unknown' }>>
+  reconcileProcessTransfer(c: ProcessBindingCall<E>, i: { source: ProcessSourceRef; commandId: string }): Promise<ProcessBindingReceipt<ProcessFileFacts | ProcessStagedGrant | { file: ProcessSourceRef; state: 'restricted'|'completed'|'held'|'pending'|'unknown' }>>
+}
+```
+
+Use the registered Storage consumer process, exact independently verified source/target scope, data region, allowance and source authority; map signUpload, claim, signDownload, remove and operationStatus. Selected Process mode requires signed staging and private protected signed delivery. Mediated-only/unsupported scope is not eligible; no arbitrary URLs, public URL, direct bucket, tokens in outputs/logs beyond authorised short-lived grant. Claim only exact staged size/media/digest and immutable reference after verified byte placement, as quarantined/unpublished evidence; no delivery until current Content Security eligibility and Process disclosure/audit authority. Preserve native transfer and original command identity on uncertainty. Disposal uses exact instruction, holds, reservations and copy status; completed only with actual qualified removal, pending/unknown/held remain so. Group/personal source retains its actual owner; verify explicit storage association and provider scope without broadening delivery.
